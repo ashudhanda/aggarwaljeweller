@@ -11,7 +11,10 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
 - Collections grid (necklaces, earrings, bangles, rings, 1-gram gold,
   lab-grown diamonds)
 - Featured pieces with per-product WhatsApp enquiry links
-- Gold-rate cards (indicative rates, refreshed in store — not a live feed)
+- Gold-rate cards (indicative rates as of 29 November 2026 — 22K ₹11,720/g,
+  24K ₹12,786/g, silver ₹158/g — not a live feed; update the three `.v`
+  values in `index.html` and the as-of date in the rate paragraph whenever
+  the rates move, and keep the "confirm the day's rate before you buy" line)
 - About, Instagram reels strip, testimonials, showroom addresses and footer
 
 ## Files
