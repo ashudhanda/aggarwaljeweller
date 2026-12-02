@@ -11,10 +11,12 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
 - Collections grid (necklaces, earrings, bangles, rings, 1-gram gold,
   lab-grown diamonds)
 - Featured pieces with per-product WhatsApp enquiry links
-- Gold-rate cards (indicative rates as of 29 November 2026 — 22K ₹11,720/g,
-  24K ₹12,786/g, silver ₹158/g — not a live feed; update the three `.v`
+- Gold-rate cards (indicative rates as of 2 December 2026 — 22K ₹11,568/g,
+  24K ₹12,620/g, silver ₹154/g — not a live feed; update the three `.v`
   values in `index.html` and the as-of date in the rate paragraph whenever
-  the rates move, and keep the "confirm the day's rate before you buy" line)
+  the rates move, and keep the "confirm the day's rate before you buy" line;
+  gold from Goodreturns Delhi, silver from All India Bullion Delhi
+  ₹1,53,881/kg)
 - About, Instagram reels strip, testimonials, showroom addresses and footer
 
 ## Files
@@ -26,8 +28,12 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   and the visit lede colour all live in `style.css`
 - `script.js` — mobile hamburger menu toggle: a `.menu.open` class (not
   inline styles, so resizing to desktop never strands the menu as an
-  overlay); closes on nav-link click, outside tap, or Escape (Escape returns
-  focus to the button); keeps `aria-expanded` in sync
+  overlay); closes on nav-link click, outside tap, Escape (Escape returns
+  focus to the button), or keyboard focus leaving the menu (focusout to
+  anywhere except another element inside the menu or the toggle button);
+  keeps `aria-expanded` in sync
+- `robots.txt` + `sitemap.xml` — crawler allow-all and the single-page
+  sitemap (lastmod tracks the latest rate refresh)
 - `*.png` — hero, category, product and showroom images
 
 ## Accessibility
@@ -40,7 +46,8 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
 - Page content sits inside a `<main>` landmark; footer social links
   (IG/WA) carry `aria-label` names instead of bare abbreviations
 - Open Graph/Twitter meta uses absolute URLs (`og:url`, `og:image`,
-  `twitter:image`) so link previews render; an inline SVG favicon
+  `twitter:image`) so link previews render; a canonical link points at the
+  GitHub Pages URL; an inline SVG favicon
   (gold diamond on dark tile) is linked in `<head>`
 - Visible `:focus-visible` outline on links and buttons; `prefers-reduced-motion`
   disables smooth scrolling, the WhatsApp pulse and hover lifts
@@ -53,8 +60,9 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   clears the 76px sticky header instead of hiding the heading under it
 - Mobile menu links have vertical padding so each tap target is ~38px tall
   (WCAG minimum is 24px)
-- JewelryStore JSON-LD in `<head>` (both showroom addresses, hours, Instagram)
-  and `og:image` width/height/alt for link previews
+- JewelryStore JSON-LD in `<head>` (both showroom addresses, hours, Instagram,
+  `hasMap` links for both showrooms) and `og:image` width/height/alt for link
+  previews
 
 ## Deploy
 
