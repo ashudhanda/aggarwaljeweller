@@ -42,6 +42,17 @@ if (menuButton && menu) {
       closeMenu(true);
     }
   });
+  // Close the menu when keyboard focus leaves it (e.g. tabbing past the
+  // last link onto the WhatsApp button), so an open menu never lingers
+  // behind focus. Clicks already close it via the handlers above; this
+  // covers the keyboard-only path, where no click fires. Focus moving
+  // between links inside the menu, or back to the toggle button itself,
+  // leaves it open: the button is the way back in.
+  menu.addEventListener('focusout', function(e){
+    if (!menu.contains(e.relatedTarget) && e.relatedTarget !== menuButton) {
+      closeMenu(false);
+    }
+  });
   // Close the menu when the viewport leaves the mobile breakpoint
   // (e.g. rotating a tablet or widening the window). On desktop the
   // menu is always visible as a nav row, so a lingering `.open` class
