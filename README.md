@@ -11,12 +11,11 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
 - Collections grid (necklaces, earrings, bangles, rings, 1-gram gold,
   lab-grown diamonds)
 - Featured pieces with per-product WhatsApp enquiry links
-- Gold-rate cards (indicative rates as of 2 December 2026 — 22K ₹11,568/g,
-  24K ₹12,620/g, silver ₹154/g — not a live feed; update the three `.v`
+- Gold-rate cards (indicative rates as of 5 December 2026 — 22K ₹12,115/g,
+  24K ₹13,215/g, silver ₹175/g — not a live feed; update the three `.v`
   values in `index.html` and the as-of date in the rate paragraph whenever
   the rates move, and keep the "confirm the day's rate before you buy" line;
-  gold from Goodreturns Delhi, silver from All India Bullion Delhi
-  ₹1,53,881/kg)
+  gold and silver from Goodreturns Delhi retail rates)
 - About, Instagram reels strip, testimonials, showroom addresses and footer
 
 ## Files
