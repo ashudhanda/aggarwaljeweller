@@ -173,6 +173,8 @@ footer{background:var(--deep);color:#cfc6b1;padding:56px 0 26px;font-size:14.5px
 /* ===== Mobile ===== */
 @media(max-width:900px){
   .menu{display:none}
+  /* top:76px must match the sticky header height (.nav height:76px):
+     the open menu hangs directly below the header bar. */
   .menu.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:#fff;padding:18px 24px;border-bottom:1px solid var(--border);gap:16px}
   /* Tap targets: bare 15px links are ~22px tall, under the 24px WCAG
      minimum. Vertical padding lifts each link to ~38px without changing
