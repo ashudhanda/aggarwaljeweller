@@ -53,6 +53,17 @@ if (menuButton && menu) {
       closeMenu(false);
     }
   });
+  // The focusout above only fires once focus has been inside the menu.
+  // In DOM order the menu and WhatsApp CTA come before the hamburger
+  // button, so tabbing forward from the button (how the menu was just
+  // opened) moves straight into the page and never enters the menu --
+  // the open menu would linger over the content being tabbed through.
+  // Close it when focus lands anywhere outside menu and button.
+  document.addEventListener('focusin', function(e){
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !menuButton.contains(e.target)) {
+      closeMenu(false);
+    }
+  });
   // Close the menu when the viewport leaves the mobile breakpoint
   // (e.g. rotating a tablet or widening the window). On desktop the
   // menu is always visible as a nav row, so a lingering `.open` class
