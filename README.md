@@ -11,8 +11,8 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
 - Collections grid (necklaces, earrings, bangles, rings, 1-gram gold,
   lab-grown diamonds)
 - Featured pieces with per-product WhatsApp enquiry links
-- Gold-rate cards (indicative rates as of 8 December 2026 — 22K ₹12,025/g,
-  24K ₹13,117/g, silver ₹175/g — not a live feed; update the three `.v`
+- Gold-rate cards (indicative rates as of 12 December 2026 — 22K ₹11,875/g,
+  24K ₹12,953/g, silver ₹170/g — not a live feed; update the three `.v`
   values in `index.html` and the as-of date in the rate paragraph whenever
   the rates move, and keep the "confirm the day's rate before you buy" line;
   gold and silver from Goodreturns Delhi retail rates)
@@ -28,8 +28,10 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
 - `script.js` — mobile hamburger menu toggle: a `.menu.open` class (not
   inline styles, so resizing to desktop never strands the menu as an
   overlay); closes on nav-link click, outside tap, Escape (Escape returns
-  focus to the button), or keyboard focus leaving the menu (focusout to
-  anywhere except another element inside the menu or the toggle button);
+  focus to the button), keyboard focus leaving the menu, or focus landing
+  anywhere outside the menu and button (tabbing forward from the button
+  never enters the menu — it sits earlier in DOM order — so a focusin
+  guard covers that path too);
   keeps `aria-expanded` in sync
 - `robots.txt` + `sitemap.xml` — crawler allow-all and the single-page
   sitemap (lastmod tracks the latest rate refresh)
@@ -52,9 +54,14 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   disables smooth scrolling, the WhatsApp pulse and hover lifts
 - Mobile menu works without JavaScript: a noscript fallback shows the menu
   and hides the hamburger below 900px
+- The hero image is preloaded (`fetchpriority="high"`) so the stylesheet
+  does not delay discovery of the largest above-the-fold image; the map
+  embed queries the full SCO 285 address, matching the JSON-LD `hasMap`
+  link, instead of generic Sector 20
 - Category tiles are links to a per-category WhatsApp enquiry (same pattern
   as the product cards); decorative glyphs (✨ ▶ ☎ ✓ •) are hidden from
-  screen readers
+  screen readers; Instagram reel links are labelled with their destination
+  and that they open in a new tab
 - Anchored sections carry `scroll-margin-top: 92px` so a nav/skip-link jump
   clears the 76px sticky header instead of hiding the heading under it
 - Mobile menu links have vertical padding so each tap target is ~38px tall
