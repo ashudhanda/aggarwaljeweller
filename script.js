@@ -1,3 +1,5 @@
+'use strict';
+
 // Mobile menu toggle: shows/hides the nav menu and keeps the button's
 // aria-expanded state in sync so assistive tech announces the menu state.
 // The open state is a CSS class (`.menu.open`, defined under the 900px
