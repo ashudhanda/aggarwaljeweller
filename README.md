@@ -60,13 +60,15 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   link, instead of generic Sector 20
 - Category tiles are links to a per-category WhatsApp enquiry (same pattern
   as the product cards); decorative glyphs (✨ ▶ ☎ ✓ •) are hidden from
-  screen readers; Instagram reel links are labelled with their destination
-  and that they open in a new tab
+  screen readers; every `target="_blank"` link (collection tiles, featured
+  enquiries, reel links, showroom/footer WhatsApp, socials, floating
+  button) is labelled with its destination and that it opens in a new tab
 - Anchored sections carry `scroll-margin-top: 92px` so a nav/skip-link jump
   clears the 76px sticky header instead of hiding the heading under it
 - Mobile menu links have vertical padding so each tap target is ~38px tall
   (WCAG minimum is 24px)
-- JewelryStore JSON-LD in `<head>` (both showroom addresses, hours, Instagram,
+- JewelryStore JSON-LD in `<head>` (image, areaServed, both showroom
+  addresses, hours, Instagram,
   `hasMap` links for both showrooms) and `og:image` width/height/alt for link
   previews
 
