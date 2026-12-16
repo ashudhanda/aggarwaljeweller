@@ -72,6 +72,20 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   `hasMap` links for both showrooms) and `og:image` width/height/alt for link
   previews
 
+## Updating the gold rates
+
+The rate cards are static text, not a live feed. When the rates move:
+
+1. In `index.html`, replace the three `.v` values in the gold-rate
+   section (22K, 24K, silver).
+2. Update the as-of date in the same paragraph: both the visible text
+   and the `<time datetime="...">` attribute must move together.
+3. Keep the "confirm the day's rate before you buy" line — the rates
+   are indicative only.
+4. Mirror the new figures and date in the "Gold-rate cards" bullet
+   under "What is on the page" above.
+5. Bump `<lastmod>` in `sitemap.xml` to the refresh date.
+
 ## Deploy
 
 The live site is served by GitHub Pages from the default branch — push to
