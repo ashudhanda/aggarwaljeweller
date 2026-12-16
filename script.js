@@ -51,7 +51,11 @@ if (menuButton && menu) {
   // between links inside the menu, or back to the toggle button itself,
   // leaves it open: the button is the way back in.
   menu.addEventListener('focusout', function(e){
-    if (!menu.contains(e.relatedTarget) && e.relatedTarget !== menuButton) {
+    // relatedTarget is null when focus moves to a non-focusable spot,
+    // e.g. clicking the menu's own padding. That click is inside the
+    // menu, so leave it open: the document click handler below closes
+    // the menu for genuine outside clicks.
+    if (e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== menuButton) {
       closeMenu(false);
     }
   });
