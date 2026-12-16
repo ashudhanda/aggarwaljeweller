@@ -20,6 +20,12 @@ if (menuButton && menu) {
     menuButton.setAttribute('aria-expanded', 'false');
     if (refocus) menuButton.focus();
   }
+  // Shared "outside" test for the dismissal handlers below: true when
+  // the event target sits outside both the menu and its toggle button.
+  // contains() includes the node itself, so the button counts as inside.
+  function isOutsideMenu(target) {
+    return !menu.contains(target) && !menuButton.contains(target);
+  }
   menuButton.addEventListener('click', function(){
     const open = menu.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(open));
@@ -35,7 +41,7 @@ if (menuButton && menu) {
   // itself is excluded: its own click handler owns the toggle, and this
   // listener runs after it in the bubble phase.
   document.addEventListener('click', function(e){
-    if (menu.classList.contains('open') && !menu.contains(e.target) && !menuButton.contains(e.target)) {
+    if (menu.classList.contains('open') && isOutsideMenu(e.target)) {
       closeMenu(false);
     }
   });
@@ -55,7 +61,7 @@ if (menuButton && menu) {
     // e.g. clicking the menu's own padding. That click is inside the
     // menu, so leave it open: the document click handler below closes
     // the menu for genuine outside clicks.
-    if (e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== menuButton) {
+    if (e.relatedTarget && isOutsideMenu(e.relatedTarget)) {
       closeMenu(false);
     }
   });
@@ -66,7 +72,7 @@ if (menuButton && menu) {
   // the open menu would linger over the content being tabbed through.
   // Close it when focus lands anywhere outside menu and button.
   document.addEventListener('focusin', function(e){
-    if (menu.classList.contains('open') && !menu.contains(e.target) && !menuButton.contains(e.target)) {
+    if (menu.classList.contains('open') && isOutsideMenu(e.target)) {
       closeMenu(false);
     }
   });
