@@ -18,6 +18,10 @@ if (menuButton && menu) {
   function closeMenu(refocus) {
     menu.classList.remove('open');
     menuButton.setAttribute('aria-expanded', 'false');
+    // The label names the action the button will take next, while
+    // aria-expanded names the current state; keep both in sync here
+    // and in the toggle handler below.
+    menuButton.setAttribute('aria-label', 'Open navigation menu');
     if (refocus) menuButton.focus();
   }
   // Shared "outside" test for the dismissal handlers below: true when
@@ -29,6 +33,8 @@ if (menuButton && menu) {
   menuButton.addEventListener('click', function(){
     const open = menu.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label',
+      open ? 'Close navigation menu' : 'Open navigation menu');
   });
   // Dismiss the menu once a destination is chosen.
   menu.addEventListener('click', function(e){
