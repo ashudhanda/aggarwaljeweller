@@ -95,14 +95,20 @@ if (menuButton && menu) {
   // would leave aria-expanded stuck on "true" for a menu that is no
   // longer collapsible. The 900px value must match the breakpoint in
   // style.css.
-  const mobileQuery = window.matchMedia('(max-width: 900px)');
   function onBreakpointChange(e) {
     if (!e.matches) closeMenu(false);
   }
-  if (mobileQuery.addEventListener) {
-    mobileQuery.addEventListener('change', onBreakpointChange);
-  } else if (mobileQuery.addListener) {
-    // Deprecated API, kept for older browsers without addEventListener.
-    mobileQuery.addListener(onBreakpointChange);
+  // Guard matchMedia itself: where it is missing the call would throw
+  // and surface a console error even though every handler above is
+  // already attached. The breakpoint close is an enhancement; the
+  // menu must keep working without it.
+  if (window.matchMedia) {
+    const mobileQuery = window.matchMedia('(max-width: 900px)');
+    if (mobileQuery.addEventListener) {
+      mobileQuery.addEventListener('change', onBreakpointChange);
+    } else if (mobileQuery.addListener) {
+      // Deprecated API, kept for older browsers without addEventListener.
+      mobileQuery.addListener(onBreakpointChange);
+    }
   }
 }
