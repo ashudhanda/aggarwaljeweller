@@ -82,6 +82,13 @@ if (menuButton && menu) {
       closeMenu(false);
     }
   });
+  // Close on hash navigation that bypasses the click handlers above:
+  // browser Back/Forward, or an in-page link activated while the menu
+  // is open. closeMenu is idempotent, so firing while already closed
+  // (the common case after a nav-link click) changes nothing.
+  window.addEventListener('hashchange', function(){
+    closeMenu(false);
+  });
   // Close the menu when the viewport leaves the mobile breakpoint
   // (e.g. rotating a tablet or widening the window). On desktop the
   // menu is always visible as a nav row, so a lingering `.open` class
