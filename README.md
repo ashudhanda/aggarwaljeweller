@@ -31,8 +31,13 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   focus to the button), keyboard focus leaving the menu, or focus landing
   anywhere outside the menu and button (tabbing forward from the button
   never enters the menu — it sits earlier in DOM order — so a focusin
-  guard covers that path too);
-  keeps `aria-expanded` in sync
+  guard covers that path too), hash navigation (browser Back/Forward
+  or an in-page jump while the menu is open), or the viewport leaving
+  the 900px mobile breakpoint (the `matchMedia` listener is guarded,
+  so browsers without it keep a working menu and lose only that
+  close);
+  keeps `aria-expanded` and the button's `aria-label` ("Open"/"Close
+  navigation menu") in sync
 - `robots.txt` + `sitemap.xml` — crawler allow-all and the single-page
   sitemap (lastmod tracks the latest rate refresh)
 - `*.png` — hero, category, product and showroom images
