@@ -233,3 +233,16 @@ footer{background:var(--deep);color:#cfc6b1;padding:56px 0 26px;font-size:14.5px
   .rate-card{border-color:var(--border)}
   .card,.tst,.store,.rate-card,.cat{break-inside:avoid}
 }
+
+/* ===== Windows forced-colors mode ===== */
+/* Forced colors strip backgrounds and shadows, so filled buttons
+   lose their shape and the hamburger bars (plain background spans)
+   can vanish against the canvas. Give interactive elements a real
+   border and paint the bars/divider with system colours. */
+@media (forced-colors: active){
+  .btn,.nav-cta,.mini,.card .wa,.social a,.fab,.hamburger{border:1px solid ButtonText}
+  .card,.tst,.store,.rate-card,.hero-badge,.cat,.reel{border:1px solid CanvasText}
+  .hamburger span{background:ButtonText}
+  .divider{background:CanvasText}
+  .stars{color:CanvasText}
+}
