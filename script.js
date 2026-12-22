@@ -92,6 +92,14 @@ if (menuButton && menu) {
   window.addEventListener('hashchange', function(){
     closeMenu(false);
   });
+  // A back/forward-cache restore revives the page exactly as it was
+  // left -- including a menu left open when the visitor tapped through
+  // to WhatsApp or Instagram. Start restored pages with it closed.
+  // A normal load (persisted false) is untouched: the menu starts
+  // closed there anyway.
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted) closeMenu(false);
+  });
   // Close the menu when the viewport leaves the mobile breakpoint
   // (e.g. rotating a tablet or widening the window). On desktop the
   // menu is always visible as a nav row, so a lingering `.open` class
