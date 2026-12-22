@@ -52,7 +52,10 @@ if (menuButton && menu) {
     }
   });
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && menu.classList.contains('open')) {
+    // An Escape that cancels an IME composition (e.g. abandoning a
+    // half-typed Hindi/Japanese candidate) is aimed at the input
+    // method, not the menu: leave the menu open and focus where it is.
+    if (e.key === 'Escape' && !e.isComposing && menu.classList.contains('open')) {
       closeMenu(true);
     }
   });
