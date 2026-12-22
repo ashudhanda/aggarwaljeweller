@@ -37,7 +37,13 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   so browsers without it keep a working menu and lose only that
   close);
   keeps `aria-expanded` and the button's `aria-label` ("Open"/"Close
-  navigation menu") in sync
+  navigation menu") in sync; an Escape that cancels an IME
+  composition does not close it, and a back/forward-cache restore
+  starts with it closed. The same file marks the nav link for the
+  section crossing the middle of the viewport with
+  `aria-current="location"` (IntersectionObserver; sections without a
+  nav link clear the marker) and keeps the footer copyright year
+  current (the year is in the markup as the no-JS fallback)
 - `robots.txt` + `sitemap.xml` — crawler allow-all and the single-page
   sitemap (lastmod tracks the latest rate refresh)
 - `*.png` — hero, category, product and showroom images
@@ -72,6 +78,12 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   clears the 76px sticky header instead of hiding the heading under it
 - Mobile menu links have vertical padding so each tap target is ~38px tall
   (WCAG minimum is 24px)
+- Print stylesheet: screen chrome (top bar, nav, floating WhatsApp
+  button, map) is hidden and the dark sections print with dark text,
+  since browsers drop backgrounds by default; cards do not split
+  across pages. Windows forced-colors mode gets real borders on
+  buttons/cards and system-colour hamburger bars, which would
+  otherwise vanish when backgrounds are stripped
 - JewelryStore JSON-LD in `<head>` (image, areaServed, both showroom
   addresses, hours, Instagram,
   `hasMap` links for both showrooms) and `og:image` width/height/alt for link
