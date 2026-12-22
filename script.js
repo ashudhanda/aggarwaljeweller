@@ -154,3 +154,9 @@ if (navLinks.length && pageSections.length &&
     sectionObserver.observe(section);
   });
 }
+
+// Keep the footer copyright year current without a yearly edit. The
+// markup carries the year as text, so no-JS visitors still see one;
+// this only replaces it when the calendar has moved on.
+const yearEl = document.querySelector('[data-current-year]');
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());
