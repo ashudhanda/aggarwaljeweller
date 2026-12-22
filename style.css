@@ -215,3 +215,21 @@ footer{background:var(--deep);color:#cfc6b1;padding:56px 0 26px;font-size:14.5px
      animated shadow/colour/filter changes; stop them too. */
   .btn,.card,.cat img,.menu a,.card .wa{transition:none}
 }
+
+/* ===== Print ===== */
+/* Screen chrome (top bar, nav, floating WhatsApp button, map embed)
+   is noise on paper, and the fixed WhatsApp button would repeat on
+   every printed page. The dark sections also need dark text here:
+   browsers drop backgrounds when printing by default, which would
+   leave their cream text invisible on white paper. */
+@media print{
+  .topbar,header nav,.nav-cta,.hamburger,.fab,.map,.social,
+  .hero-actions,.skip-link{display:none}
+  header{position:static}
+  section{padding:32px 0}
+  .trust,.rate,footer{background:none;color:var(--ink)}
+  .trust-item .t,.rate h2,.rate-card .v,.foot .name,.foot h4{color:var(--ink)}
+  .trust-item .d,.rate p,.rate-card .k,.rate-card .s,.foot p,.foot-bot{color:#444}
+  .rate-card{border-color:var(--border)}
+  .card,.tst,.store,.rate-card,.cat{break-inside:avoid}
+}
