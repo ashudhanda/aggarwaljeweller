@@ -123,3 +123,34 @@ if (menuButton && menu) {
     }
   }
 }
+
+// Mark the nav link for the section currently crossing the middle of
+// the viewport with aria-current, so screen-reader users browsing the
+// menu can tell where they are on the page. Every main section is
+// observed, not just the linked ones: scrolling into the reels or
+// testimonials (which have no nav link) clears the marker instead of
+// leaving a stale "current" on About. The rootMargin band is the
+// middle 5% of the viewport, so exactly one section is current at a
+// time. No IntersectionObserver, no marker -- the links still work.
+const navLinks = document.querySelectorAll('.menu a[href^="#"]');
+const pageSections = document.querySelectorAll('main section');
+if (navLinks.length && pageSections.length &&
+    'IntersectionObserver' in window) {
+  const linkById = {};
+  Array.prototype.forEach.call(navLinks, function(link){
+    linkById[link.getAttribute('href').slice(1)] = link;
+  });
+  const sectionObserver = new window.IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      Array.prototype.forEach.call(navLinks, function(link){
+        link.removeAttribute('aria-current');
+      });
+      const link = linkById[entry.target.id];
+      if (link) link.setAttribute('aria-current', 'location');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Array.prototype.forEach.call(pageSections, function(section){
+    sectionObserver.observe(section);
+  });
+}
