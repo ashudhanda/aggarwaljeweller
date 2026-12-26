@@ -50,6 +50,9 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
 
 ## Accessibility
 
+- The page language is `en-IN`, matching the `en_IN` Open Graph locale,
+  and the showroom addresses use `<address>` elements (styled upright,
+  cancelling the browser's italic default)
 - Skip-to-content link (first Tab stop) jumps to the hero, the start of the
   main content; every nav-target section (`#hero`, `#collections`,
   `#featured`, `#rate`, `#about`, `#visit`) carries `tabindex="-1"` so
