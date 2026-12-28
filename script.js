@@ -136,9 +136,16 @@ const navLinks = document.querySelectorAll('.menu a[href^="#"]');
 const pageSections = document.querySelectorAll('main section');
 if (navLinks.length && pageSections.length &&
     'IntersectionObserver' in window) {
-  const linkById = {};
+  const linksById = {};
   Array.prototype.forEach.call(navLinks, function(link){
-    linkById[link.getAttribute('href').slice(1)] = link;
+    const id = link.getAttribute('href').slice(1);
+    // A bare "#" href has no section: keying it under "" would mark
+    // it current whenever an id-less section (reels, testimonials)
+    // crosses the band. Duplicate links to one section all get the
+    // marker instead of the last one silently winning.
+    if (!id) return;
+    if (!linksById[id]) linksById[id] = [];
+    linksById[id].push(link);
   });
   const sectionObserver = new window.IntersectionObserver(function(entries){
     entries.forEach(function(entry){
@@ -146,8 +153,12 @@ if (navLinks.length && pageSections.length &&
       Array.prototype.forEach.call(navLinks, function(link){
         link.removeAttribute('aria-current');
       });
-      const link = linkById[entry.target.id];
-      if (link) link.setAttribute('aria-current', 'location');
+      const links = entry.target.id && linksById[entry.target.id];
+      if (links) {
+        links.forEach(function(link){
+          link.setAttribute('aria-current', 'location');
+        });
+      }
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   Array.prototype.forEach.call(pageSections, function(section){
