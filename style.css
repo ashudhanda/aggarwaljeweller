@@ -237,6 +237,12 @@ footer{background:var(--deep);color:#cfc6b1;padding:56px 0 26px;font-size:14.5px
   .trust-item .t,.rate h2,.rate-card .v,.foot .name,.foot h4{color:var(--ink)}
   .trust-item .d,.rate p,.rate-card .k,.rate-card .s,.foot p,.foot-bot{color:#444}
   .rate-card{border-color:var(--border)}
+  /* White text on the category gradient and the green/dark enquiry
+     buttons would print white-on-white once backgrounds are dropped,
+     so the labels go dark and the tap-only buttons are left out. */
+  .cat-label{color:var(--ink)}
+  .cat-label span{color:#444}
+  .card .wa,.mini{display:none}
   .card,.tst,.store,.rate-card,.cat{break-inside:avoid}
 }
 
