@@ -36,8 +36,14 @@ if (menuButton && menu) {
     menuButton.setAttribute('aria-label',
       open ? 'Close navigation menu' : 'Open navigation menu');
   });
-  // Dismiss the menu once a destination is chosen.
+  // Dismiss the menu once a destination is chosen. A modified or
+  // middle click opens the section in a new tab/window and leaves
+  // this page where it is, so the menu stays open here.
   menu.addEventListener('click', function(e){
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+        (e.button && e.button !== 0)) {
+      return;
+    }
     if (e.target.closest && e.target.closest('a')) {
       closeMenu(false);
     }
