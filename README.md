@@ -27,7 +27,8 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   and the visit lede colour all live in `style.css`
 - `script.js` — mobile hamburger menu toggle: a `.menu.open` class (not
   inline styles, so resizing to desktop never strands the menu as an
-  overlay); closes on nav-link click, outside tap, Escape (Escape returns
+  overlay); closes on nav-link click (a modified/middle click opens a
+  new tab and leaves the menu open here), outside tap, Escape (Escape returns
   focus to the button), keyboard focus leaving the menu, or focus landing
   anywhere outside the menu and button (tabbing forward from the button
   never enters the menu — it sits earlier in DOM order — so a focusin
@@ -42,7 +43,8 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   starts with it closed. The same file marks the nav link for the
   section crossing the middle of the viewport with
   `aria-current="location"` (IntersectionObserver; sections without a
-  nav link clear the marker) and keeps the footer copyright year
+  nav link clear the marker, a bare `#` link is never marked, and
+  duplicate links to one section are all marked) and keeps the footer copyright year
   current (the year is in the markup as the no-JS fallback)
 - `robots.txt` + `sitemap.xml` — crawler allow-all and the single-page
   sitemap (lastmod tracks the latest rate refresh)
@@ -64,7 +66,13 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   `twitter:image`) so link previews render; a canonical link points at the
   GitHub Pages URL; an inline SVG favicon
   (gold diamond on dark tile) is linked in `<head>`
-- Visible `:focus-visible` outline on links and buttons; `prefers-reduced-motion`
+- The header shop name links back to the top (`#hero`); under 900px the
+  header WhatsApp CTA is hidden so brand + hamburger fit narrow phones
+  (the floating WhatsApp button stays)
+- Visible `:focus-visible` outline on links and buttons (the map
+  iframe's ring is drawn inside its clipped wrapper, and forced-colors
+  mode switches the ring to the system Highlight colour);
+  `prefers-reduced-motion`
   disables smooth scrolling, the WhatsApp pulse and hover lifts
 - Mobile menu works without JavaScript: a noscript fallback shows the menu
   and hides the hamburger below 900px
@@ -83,8 +91,9 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   (WCAG minimum is 24px)
 - Print stylesheet: screen chrome (top bar, nav, floating WhatsApp
   button, map) is hidden and the dark sections print with dark text,
-  since browsers drop backgrounds by default; cards do not split
-  across pages. Windows forced-colors mode gets real borders on
+  since browsers drop backgrounds by default; category labels print
+  dark instead of white-on-white and the tap-only enquiry buttons are
+  left out; cards do not split across pages. Windows forced-colors mode gets real borders on
   buttons/cards and system-colour hamburger bars, which would
   otherwise vanish when backgrounds are stripped
 - JewelryStore JSON-LD in `<head>` (image, areaServed, both showroom
