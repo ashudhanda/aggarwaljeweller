@@ -150,7 +150,11 @@ const navLinks = document.querySelectorAll('.menu a[href^="#"]');
 const pageSections = document.querySelectorAll('main section');
 if (navLinks.length && pageSections.length &&
     'IntersectionObserver' in window) {
-  const linksById = {};
+  // Null-prototype map: a section id like "constructor" or
+  // "__proto__" would otherwise read an inherited Object.prototype
+  // member as an existing entry and throw on .push, killing the
+  // rest of this script (footer year included).
+  const linksById = Object.create(null);
   Array.prototype.forEach.call(navLinks, function(link){
     const id = link.getAttribute('href').slice(1);
     // A bare "#" href has no section: keying it under "" would mark
