@@ -4,7 +4,11 @@
   --maxw:1120px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-bottom:96px}
+/* scroll-padding-bottom keeps keyboard focus (and scroll-into-view)
+   clear of the fixed WhatsApp button: 96px = its 58px height plus
+   the 20px bottom offset and breathing room, so a focused footer
+   link is never hidden underneath it. */
 /* Anchored sections (nav links, skip link, footer links) must clear the
    76px sticky header: without scroll-margin the section heading lands
    underneath it. 92px = header height + breathing room. */
