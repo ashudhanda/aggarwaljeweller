@@ -28,7 +28,8 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
 - `script.js` — mobile hamburger menu toggle: a `.menu.open` class (not
   inline styles, so resizing to desktop never strands the menu as an
   overlay); closes on nav-link click (a modified/middle click opens a
-  new tab and leaves the menu open here), outside tap, Escape (Escape returns
+  new tab and leaves the menu open here — the same exception applies
+  to a modified/middle click on an outside link), outside tap, Escape (Escape returns
   focus to the button), keyboard focus leaving the menu, or focus landing
   anywhere outside the menu and button (tabbing forward from the button
   never enters the menu — it sits earlier in DOM order — so a focusin
@@ -43,8 +44,9 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
   starts with it closed. The same file marks the nav link for the
   section crossing the middle of the viewport with
   `aria-current="location"` (IntersectionObserver; sections without a
-  nav link clear the marker, a bare `#` link is never marked, and
-  duplicate links to one section are all marked) and keeps the footer copyright year
+  nav link clear the marker, a bare `#` link is never marked,
+  duplicate links to one section are all marked, and the id map is
+  null-prototype so an id like `constructor` cannot throw) and keeps the footer copyright year
   current (the year is in the markup as the no-JS fallback)
 - `robots.txt` + `sitemap.xml` — crawler allow-all and the single-page
   sitemap (lastmod tracks the latest rate refresh)
@@ -88,7 +90,9 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
 - Anchored sections carry `scroll-margin-top: 92px` so a nav/skip-link jump
   clears the 76px sticky header instead of hiding the heading under it
 - Mobile menu links have vertical padding so each tap target is ~38px tall
-  (WCAG minimum is 24px)
+  (WCAG minimum is 24px) and stretch across the full row, in the
+  no-JS fallback menu too; `scroll-padding-bottom` keeps a focused
+  footer link clear of the floating WhatsApp button
 - Print stylesheet: screen chrome (top bar, nav, floating WhatsApp
   button, map) is hidden and the dark sections print with dark text,
   since browsers drop backgrounds by default; category labels print
@@ -99,7 +103,8 @@ Live site: https://ashudhanda.github.io/aggarwaljeweller/
 - JewelryStore JSON-LD in `<head>` (image, areaServed, both showroom
   addresses, hours, Instagram,
   `hasMap` links for both showrooms) and `og:image` width/height/alt for link
-  previews
+  previews; the `*.png` files actually hold JPEG data, so
+  `og:image:type` says `image/jpeg`
 
 ## Updating the gold rates
 
