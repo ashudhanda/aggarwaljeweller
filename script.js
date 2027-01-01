@@ -53,6 +53,14 @@ if (menuButton && menu) {
   // itself is excluded: its own click handler owns the toggle, and this
   // listener runs after it in the bubble phase.
   document.addEventListener('click', function(e){
+    // Same modified/middle-click exception as the menu links above:
+    // ctrl/cmd/shift/alt or middle click on an outside link opens it
+    // in a new tab/window and leaves this page where it is, so the
+    // menu stays open here instead of vanishing under the visitor.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+        (e.button && e.button !== 0)) {
+      return;
+    }
     if (menu.classList.contains('open') && isOutsideMenu(e.target)) {
       closeMenu(false);
     }
